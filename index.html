@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог словацкой литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 27 писателей · 40 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог словацкой литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Словакии от национального возрождения до современности, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#sk-revival">Раздел I: Национальное возрождение и романтизм</a>
+        <a href="#sk-realism">Раздел II: Реализм и литература рубежа веков</a>
+        <a href="#sk-modernism">Раздел III: Модернизм и лирика начала XX века</a>
+        <a href="#sk-interwar">Раздел IV: Межвоенная и военная проза</a>
+        <a href="#sk-postwar">Раздел V: Послевоенная литература</a>
+        <a href="#sk-contemporary">Раздел VI: Поздний XX век и современность</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="sk-revival">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · 1824–1864 годы</p>
+          <h2 class="section-title">Национальное возрождение и романтизм</h2>
+          <p class="section-desc">Пробуждение национального самосознания, панславистская лирика, эпические поэмы и баллады романтического поколения, заложившие основы современной словацкой поэзии.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-kollar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ян Коллар</h3>
+                  <p class="author-role">Поэт и идеолог славянской взаимности · <span class="tabular">1793–1852</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Поэт, филолог и евангелический священник, один из главных идеологов панславизма; писал на чешском литературном языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-dcera-slavy">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.01</span>
+                    <a class="work-link" href="./works/kollar-dcera-slavy.html">Дочь Славы</a>
+                    <span class="work-meta">1824 · Поэма в сонетах</span>
+                  </div>
+                  <p class="work-summary">Лирико-эпический цикл сонетов, в котором личное чувство поэта соединяется с темой судьбы и единства славянских народов.</p>
+                </li>
+                <li class="work-item" id="work-o-literarnej-vzajomnosti">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.02</span>
+                    <a class="work-link" href="./works/kollar-o-literarnej-vzajomnosti.html">О литературной взаимности между племенами и наречиями славянскими</a>
+                    <span class="work-meta">1836 · Трактат</span>
+                  </div>
+                  <p class="work-summary">Программное сочинение о духовной общности славянских народов и пользе взаимного обогащения их литератур.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-sladkovic">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Андрей Сладкович</h3>
+                  <p class="author-role">Поэт-романтик штуровского круга · <span class="tabular">1820–1872</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Один из ведущих поэтов поколения Людовита Штура; в его стихах любовная лирика соединяется с темами народной судьбы и свободы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-marina">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.03</span>
+                    <a class="work-link" href="./works/sladkovic-marina.html">Марина</a>
+                    <span class="work-meta">1846 · Лирико-эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Романтическая поэма о любви, ставшая одним из самых известных образцов словацкой любовной лирики XIX века.</p>
+                </li>
+                <li class="work-item" id="work-detvan">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.04</span>
+                    <a class="work-link" href="./works/sladkovic-detvan.html">Детвян</a>
+                    <span class="work-meta">1853 · Эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о юноше из горного края Детва, в образе которого воплощён идеал народной силы, достоинства и свободолюбия.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-chalupka">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Само Халупка</h3>
+                  <p class="author-role">Поэт-романтик и общественный деятель · <span class="tabular">1812–1883</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Евангелический священник и поэт, автор патриотических баллад и поэм, входивший в круг деятелей словацкого национального возрождения.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-mor-ho">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.05</span>
+                    <a class="work-link" href="./works/chalupka-mor-ho.html">Мор го!</a>
+                    <span class="work-meta">1864 · Романтическая поэма</span>
+                  </div>
+                  <p class="work-summary">Одна из самых известных патриотических поэм словацкой литературы, построенная на драматическом, насыщенном движением сюжете.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-botto">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ян Ботто</h3>
+                  <p class="author-role">Поэт-романтик, автор баллад · <span class="tabular">1829–1881</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Поэт младшего поколения романтиков, чьи баллады и поэмы вошли в золотой фонд словацкой лирики.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-smrt-janosika">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.06</span>
+                    <a class="work-link" href="./works/botto-smrt-janosika.html">Смерть Яношика</a>
+                    <span class="work-meta">1862 · Лирико-эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о легендарном горном разбойнике Юрае Яношике, национальном герое-мстителе, ставшем символом борьбы за справедливость.</p>
+                </li>
+                <li class="work-item" id="work-zlta-lalia">
+                  <div class="work-row">
+                    <span class="work-code">СК-01.07</span>
+                    <a class="work-link" href="./works/botto-zlta-lalia.html">Жёлтая лилия</a>
+                    <span class="work-meta">1864 · Баллада</span>
+                  </div>
+                  <p class="work-summary">Романтическая баллада на народные мотивы с чертами трагедии и символической образностью.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="sk-realism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · 1884–1923 годы</p>
+          <h2 class="section-title">Реализм и литература рубежа веков</h2>
+          <p class="section-desc">Деревенская и городская проза, поэзия большой формы и социальные хроники словацкого реализма на фоне жизни в Австро-Венгрии.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-hviezdoslav">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Павол Орсаг Гвездослав</h3>
+                  <p class="author-role">Классик словацкой поэзии · <span class="tabular">1849–1921</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Крупнейший словацкий поэт своего времени, мастер поэтической формы и слова, а также переводчик, оказавший определяющее влияние на развитие словацкого стиха.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hajnikova-zena">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.01</span>
+                    <a class="work-link" href="./works/hviezdoslav-hajnikova-zena.html">Жена лесника</a>
+                    <span class="work-meta">1886 · Эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Реалистическая поэма на сельском материале, в которой судьба героини становится историей человеческого достоинства и социальной несправедливости.</p>
+                </li>
+                <li class="work-item" id="work-krvave-sonety">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.02</span>
+                    <a class="work-link" href="./works/hviezdoslav-krvave-sonety.html">Кровавые сонеты</a>
+                    <span class="work-meta">1914 · Сонетный цикл</span>
+                  </div>
+                  <p class="work-summary">Антивоенный цикл, созданный в первые месяцы Первой мировой войны как скорбный протест против насилия.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-vajansky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Светозар Гургон-Ваянский</h3>
+                  <p class="author-role">Прозаик, поэт и публицист · <span class="tabular">1847–1916</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Одна из заметных фигур словацкой литературной и общественной жизни конца XIX века, писатель и издатель, принадлежавший к лагерю национальных консерваторов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sucha-ratolest">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.03</span>
+                    <a class="work-link" href="./works/vajansky-sucha-ratolest.html">Сухая ветвь</a>
+                    <span class="work-meta">1884 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о словацком обществе второй половины XIX века, о национальных идеалах, нравственных конфликтах и разочарованиях.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-kukucin">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мартин Кукучин</h3>
+                  <p class="author-role">Классик реалистической прозы · <span class="tabular">1860–1928</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Прозаик-реалист и врач по образованию, много лет проживший за пределами Словакии; мастер крестьянской повести и психологического рассказа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-dom-v-strani">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.04</span>
+                    <a class="work-link" href="./works/kukucin-dom-v-strani.html">Дом на склоне</a>
+                    <span class="work-meta">1903 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни деревни, её нравах и столкновении интересов, одно из центральных произведений словацкого реализма.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-timrava">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Божена Слончикова-Тимрава</h3>
+                  <p class="author-role">Писательница-реалистка · <span class="tabular">1867–1951</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Одна из первых заметных женщин-прозаиков словацкой литературы, писавшая о положении женщины и нравах провинциального общества.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tapakovci">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.05</span>
+                    <a class="work-link" href="./works/timrava-tapakovci.html">Тяпаковцы</a>
+                    <span class="work-meta">1914 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Повесть о жизни семьи и сельской общины, написанная с психологической точностью и без идеализации.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-nadasi-jege">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ладислав Надаши-Йеге</h3>
+                  <p class="author-role">Автор исторической прозы · <span class="tabular">1866–1940</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Прозаик и врач, один из зачинателей словацкого исторического романа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-adam-sangala">
+                  <div class="work-row">
+                    <span class="work-code">СК-02.06</span>
+                    <a class="work-link" href="./works/nadasi-jege-adam-sangala.html">Адам Шангала</a>
+                    <span class="work-meta">1923 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Исторический роман о событиях прошлого, в центре которого судьба человека на фоне перемен эпохи.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="sk-modernism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1909–1934 годы</p>
+          <h2 class="section-title">Модернизм и лирика начала XX века</h2>
+          <p class="section-desc">Поэзия нового чувства и новые формы словацкого стиха, а также проза с социальной и философской проблематикой.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-krasko">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Иван Красько</h3>
+                  <p class="author-role">Поэт-модернист · <span class="tabular">1876–1958</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых значительных поэтов словацкого модернизма, соединивший традицию с новым, более субъективным и мрачным мироощущением.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nox-et-solitudo">
+                  <div class="work-row">
+                    <span class="work-code">СК-03.01</span>
+                    <a class="work-link" href="./works/krasko-nox-et-solitudo.html">Nox et solitudo</a>
+                    <span class="work-meta">1909 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Дебютный сборник поэта, отмеченный настроением одиночества и ночной меланхолии и ставший вехой словацкого модернизма.</p>
+                </li>
+                <li class="work-item" id="work-verse">
+                  <div class="work-row">
+                    <span class="work-code">СК-03.02</span>
+                    <a class="work-link" href="./works/krasko-verse.html">Стихи</a>
+                    <span class="work-meta">1912 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Второй сборник Красько, продолжающий линию интимной и скептической лирики.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-jesensky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Янко Ясенский</h3>
+                  <p class="author-role">Поэт, прозаик и сатирик · <span class="tabular">1874–1945</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и юрист, автор лирики, сатирических и острых по тону произведений, в том числе исторически окрашенной прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-demokrati">
+                  <div class="work-row">
+                    <span class="work-code">СК-03.03</span>
+                    <a class="work-link" href="./works/jesensky-demokrati.html">Демократы</a>
+                    <span class="work-meta">1934 · Роман</span>
+                  </div>
+                  <p class="work-summary">Сатирический роман о политической и общественной жизни провинции, написанный с иронией и острым наблюдением.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-novomesky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ладислав Новомеский</h3>
+                  <p class="author-role">Поэт и публицист · <span class="tabular">1904–1976</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт межвоенного поколения, представитель социально ориентированной авангардной лирики.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nedela">
+                  <div class="work-row">
+                    <span class="work-code">СК-03.04</span>
+                    <a class="work-link" href="./works/novomesky-nedela.html">Воскресенье</a>
+                    <span class="work-meta">1927 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Сборник стихов, в котором обыденные городские образы получают новое, социальное звучание.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-vamos">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Гейза Вамош</h3>
+                  <p class="author-role">Прозаик-экспрессионист · <span class="tabular">1901–1956</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Врач и писатель, автор экспериментальной прозы, заметной среди произведений словацкого межвоенного авангарда.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-atomy-boha">
+                  <div class="work-row">
+                    <span class="work-code">СК-03.05</span>
+                    <a class="work-link" href="./works/vamos-atomy-boha.html">Атомы Бога</a>
+                    <span class="work-meta">1928 · Роман</span>
+                  </div>
+                  <p class="work-summary">Экспериментальный роман с философской и экспрессионистской окраской, один из самых необычных текстов своего времени.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="sk-interwar">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1927–1947 годы</p>
+          <h2 class="section-title">Межвоенная и военная проза</h2>
+          <p class="section-desc">Деревенский роман, философская и психологическая проза, социальные хроники и поиск нового языка словацкой прозы в годы между двумя мировыми войнами.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-urban">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мило Урбан</h3>
+                  <p class="author-role">Автор деревенского романа · <span class="tabular">1904–1982</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и журналист, один из ярких представителей словацкой прозы 1920–1930-х годов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-zivy-bic">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.01</span>
+                    <a class="work-link" href="./works/urban-zivy-bic.html">Живой бич</a>
+                    <span class="work-meta">1927 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о судьбах деревни в годы Первой мировой войны, в котором война показана как испытание для сельской общины.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-cigerhronsky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Йозеф Цигер-Гронский</h3>
+                  <p class="author-role">Прозаик и детский писатель · <span class="tabular">1896–1960</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, педагог и общественный деятель, автор романов и сказок; позднее жил в эмиграции.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-jozef-mak">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.02</span>
+                    <a class="work-link" href="./works/cigerhronsky-jozef-mak.html">Йозеф Мак</a>
+                    <span class="work-meta">1933 · Роман</span>
+                  </div>
+                  <p class="work-summary">Психологический роман о жизни простого человека, написанный с сочувствием и вниманием к внутреннему миру героя.</p>
+                </li>
+                <li class="work-item" id="work-pisar-grac">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.03</span>
+                    <a class="work-link" href="./works/cigerhronsky-pisar-grac.html">Писарь Грач</a>
+                    <span class="work-meta">1940 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о писаре небольшого городка и о людях его окружения, соединяющий бытовые наблюдения с психологизмом.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-figuli">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Маргита Фигули</h3>
+                  <p class="author-role">Писательница-прозаик · <span class="tabular">1909–1995</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Одна из самых известных словацких писательниц XX века, автор лирической и психологической прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tamara">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.04</span>
+                    <a class="work-link" href="./works/figuli-tamara.html">Тамара</a>
+                    <span class="work-meta">1932 · Роман</span>
+                  </div>
+                  <p class="work-summary">Лирический роман о судьбе молодой героини, открывший автору путь в литературу.</p>
+                </li>
+                <li class="work-item" id="work-tri-gastanove-kone">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.05</span>
+                    <a class="work-link" href="./works/figuli-tri-gastanove-kone.html">Три каштановых коня</a>
+                    <span class="work-meta">1940 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Лирико-психологическая повесть, одно из самых известных произведений автора, построенное на поэтических образах и символике.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-chrobak">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Доброслав Хробак</h3>
+                  <p class="author-role">Мастер психологической прозы · <span class="tabular">1907–1951</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, соединивший реалистическую наблюдательность с интересом к фольклору и внутреннему миру героя.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-drak-sa-vracia">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.06</span>
+                    <a class="work-link" href="./works/chrobak-drak-sa-vracia.html">Дракон возвращается</a>
+                    <span class="work-meta">1943 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Повесть на фольклорной основе, в которой народные мотивы сочетаются с психологической прозой.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-jilemnicky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Петер Илемницкий</h3>
+                  <p class="author-role">Прозаик социальной темы · <span class="tabular">1901–1949</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и учитель, автор социально ориентированных романов и хроник.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-vitazny-pochod">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.07</span>
+                    <a class="work-link" href="./works/jilemnicky-vitazny-pochod.html">Победный марш</a>
+                    <span class="work-meta">1937 · Роман</span>
+                  </div>
+                  <p class="work-summary">Социальный роман о жизни словацкой деревни и общественных конфликтах межвоенных лет.</p>
+                </li>
+                <li class="work-item" id="work-kronika">
+                  <div class="work-row">
+                    <span class="work-code">СК-04.08</span>
+                    <a class="work-link" href="./works/jilemnicky-kronika.html">Хроника</a>
+                    <span class="work-meta">1947 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман-хроника о жизни словацкой деревни и общественных конфликтах, один из поздних романов писателя.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="sk-postwar">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1948–1967 годы</p>
+          <h2 class="section-title">Послевоенная литература</h2>
+          <p class="section-desc">Проза и драма 1940–1960-х годов: осмысление войны и истории, споры о власти и совести, поиск новых форм в литературе оттепели.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-mnacko">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ладислав Мнячко</h3>
+                  <p class="author-role">Прозаик и публицист · <span class="tabular">1919–1994</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и журналист, один из самых заметных авторов своего поколения, известный острой общественной проблематикой; позднее жил в эмиграции.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-smrt-sa-vola-engelchen">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.01</span>
+                    <a class="work-link" href="./works/mnacko-smrt-sa-vola-engelchen.html">Смерть зовётся Энгельхен</a>
+                    <span class="work-meta">1959 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о войне и о выборе, который человек делает перед лицом смерти.</p>
+                </li>
+                <li class="work-item" id="work-ako-chuti-moc">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.02</span>
+                    <a class="work-link" href="./works/mnacko-ako-chuti-moc.html">Каков вкус власти</a>
+                    <span class="work-meta">1967 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о природе власти и о том, как она влияет на человека и общество.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-tatarka">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Доминик Татарка</h3>
+                  <p class="author-role">Прозаик и эссеист · <span class="tabular">1913–1989</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, оказавший заметное влияние на словацкую прозу; позднее был близок к диссидентскому кругу.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-farska-republika">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.03</span>
+                    <a class="work-link" href="./works/tatarka-farska-republika.html">Приходская республика</a>
+                    <span class="work-meta">1948 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни небольшого сообщества и столкновении разных мировоззрений.</p>
+                </li>
+                <li class="work-item" id="work-demon-sulasu">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.04</span>
+                    <a class="work-link" href="./works/tatarka-demon-sulasu.html">Демон согласия</a>
+                    <span class="work-meta">1963 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Философская повесть о компромиссе, конформизме и цене внутреннего согласия с обстоятельствами.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-karvas">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Петер Карваш</h3>
+                  <p class="author-role">Драматург и прозаик · <span class="tabular">1920–1999</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых известных словацких драматургов XX века, автор пьес на нравственные и исторические темы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-polnocna-omsa">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.05</span>
+                    <a class="work-link" href="./works/karvas-polnocna-omsa.html">Полночная месса</a>
+                    <span class="work-meta">1959 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Пьеса о людях, оказавшихся в тяжёлой жизненной ситуации и вынужденных делать нравственный выбор.</p>
+                </li>
+                <li class="work-item" id="work-antigona-a-ostatni">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.06</span>
+                    <a class="work-link" href="./works/karvas-antigona-a-ostatni.html">Антигона и другие</a>
+                    <span class="work-meta">1962 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Драма, использующая античный образ Антигоны для разговора о современных нравственных проблемах.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-bednar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Альфонз Беднар</h3>
+                  <p class="author-role">Прозаик и драматург · <span class="tabular">1914–1989</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, один из заметных авторов послевоенной словацкой прозы, работавший с темами человеческого выбора и личной ответственности.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sklenyvrch">
+                  <div class="work-row">
+                    <span class="work-code">СК-05.07</span>
+                    <a class="work-link" href="./works/bednar-sklenyvrch.html">Стеклянная гора</a>
+                    <span class="work-meta">1954 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о послевоенной жизни и судьбах героев в условиях перемен.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="sk-contemporary">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1965–1991 годы</p>
+          <h2 class="section-title">Поздний XX век и современность</h2>
+          <p class="section-desc">Психологическая и экспериментальная проза 1960–1990-х годов, личные хроники и постмодернистская ирония.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-sloboda">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Рудольф Слобода</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">1938–1995</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, ставший известным благодаря исповедальной и откровенной прозе, которая нарушала привычные конвенции.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-narcis">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.01</span>
+                    <a class="work-link" href="./works/sloboda-narcis.html">Нарцисс</a>
+                    <span class="work-meta">1965 · Роман</span>
+                  </div>
+                  <p class="work-summary">Дебютный роман о молодом человеке, его самоощущении и поисках себя.</p>
+                </li>
+                <li class="work-item" id="work-rozum">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.02</span>
+                    <a class="work-link" href="./works/sloboda-rozum.html">Разум</a>
+                    <span class="work-meta">1982 · Роман</span>
+                  </div>
+                  <p class="work-summary">Позднее произведение автора, продолжающее его линию психологической и исповедальной прозы.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-sikula">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Винцент Шикула</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">1936–2001</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых читаемых словацких писателей второй половины XX века, автор лирической прозы о повседневной жизни.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-majstri">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.03</span>
+                    <a class="work-link" href="./works/sikula-majstri.html">Мастера</a>
+                    <span class="work-meta">1976 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о повседневной жизни и людях, написанный с юмором, теплотой и вниманием к деталям.</p>
+                </li>
+                <li class="work-item" id="work-muskat">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.04</span>
+                    <a class="work-link" href="./works/sikula-muskat.html">Мускат</a>
+                    <span class="work-meta">1977 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о частной жизни людей, в центре которого сфера личных отношений и повседневных забот.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-vilikovsky">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Павел Виликовский</h3>
+                  <p class="author-role">Прозаик и переводчик · <span class="tabular">1941–2020</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и переводчик, известный иронической и интеллектуальной прозой, заметной в словацкой литературе конца XX века.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-vecne-je-zeleny">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.05</span>
+                    <a class="work-link" href="./works/vilikovsky-vecne-je-zeleny.html">Вечно зелено…</a>
+                    <span class="work-meta">1989 · Роман</span>
+                  </div>
+                  <p class="work-summary">Ироничный роман, в котором личные и общественные темы раскрываются через интеллектуальную игру с языком и формой.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ballek">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ладислав Баллек</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">1941–2014</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, автор лирической и ностальгической прозы о жизни провинции в сложные годы XX века.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-pomocnik">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.06</span>
+                    <a class="work-link" href="./works/ballek-pomocnik.html">Помощник</a>
+                    <span class="work-meta">1977 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни небольшого городка, увиденной глазами юного помощника в торговой лавке.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-pistanek">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Петер Пиштянек</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">1960–2015</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, ставший известным благодаря сатирической и гротескной прозе о жизни Словакии в переходный период.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-rivers-of-babylon">
+                  <div class="work-row">
+                    <span class="work-code">СК-06.07</span>
+                    <a class="work-link" href="./works/pistanek-rivers-of-babylon.html">Реки Вавилона</a>
+                    <span class="work-meta">1991 · Роман</span>
+                  </div>
+                  <p class="work-summary">Гротескный роман о жизни в период перемен, написанный в манере чёрного юмора.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание словацкой литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
